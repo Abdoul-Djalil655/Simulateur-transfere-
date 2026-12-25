@@ -2,322 +2,64 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#103d30">
-
 <title>Global Transfer | Transfert d'argent</title>
-
-<meta name="description" content="Global Transfer : simulez votre transfert d'argent vers le Maroc depuis le FCFA.">
 
 <style>
 :root {
-    --green: #103d30;
-    --green-light: #176448;
-    --gold: #d8b66a;
-    --cream: #f7f8f5;
-    --dark: #18251f;
+ --green:#103d30;
+ --light:#176448;
+ --gold:#d8b66a;
+ --bg:#f5f7f4;
 }
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: var(--cream);
-    color: var(--dark);
-}
-
+* {box-sizing:border-box;margin:0;padding:0}
+body {font-family:Arial,sans-serif;background:var(--bg);color:#24332b}
 header {
-    background: var(--green);
-    color: white;
-    padding: 20px 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
+ background:var(--green);color:white;padding:22px 7%;
+ display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap
 }
-
-.logo {
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
-.logo span {
-    color: var(--gold);
-}
-
-.tagline {
-    font-size: 11px;
-    color: #d8e4dc;
-    margin-top: 5px;
-    letter-spacing: 2px;
-}
-
-.header-contact {
-    color: white;
-    text-decoration: none;
-    border: 1px solid var(--gold);
-    padding: 11px 18px;
-    border-radius: 25px;
-    font-size: 13px;
-}
-
+.logo {font-size:24px;font-weight:bold;letter-spacing:1px}
+.logo span {color:var(--gold)}
+header small {display:block;color:#dce8df;margin-top:5px}
+nav {display:flex;gap:10px;flex-wrap:wrap}
+nav button {background:transparent;color:white;border:1px solid var(--gold);padding:10px 14px;border-radius:20px;cursor:pointer}
 .hero {
-    background:
-    linear-gradient(90deg, rgba(9,43,32,.96), rgba(9,43,32,.72)),
-    url("https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1600");
-    background-size: cover;
-    background-position: center;
-    padding: 75px 20px;
-    color: white;
-    text-align: center;
+ background:linear-gradient(90deg,rgba(9,43,32,.94),rgba(9,43,32,.7)),
+ url("https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1500");
+ background-position:center;background-size:cover;
+ color:white;text-align:center;padding:65px 20px
 }
-
-.hero h1 {
-    font-size: clamp(30px, 5vw, 47px);
-    margin-bottom: 18px;
-}
-
-.hero h1 span {
-    color: var(--gold);
-}
-
-.hero p {
-    max-width: 620px;
-    margin: auto;
-    line-height: 1.8;
-    color: #e4eee8;
-}
-
-.hero-label {
-    display: inline-block;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    padding: 8px 16px;
-    border-radius: 30px;
-    font-size: 12px;
-    margin-bottom: 20px;
-}
-
-.container {
-    max-width: 1050px;
-    margin: 45px auto;
-    padding: 0 18px;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 28px;
-}
-
-.section-title h2 {
-    color: var(--green);
-    font-size: 27px;
-    margin-bottom: 10px;
-}
-
-.section-title p {
-    color: #718078;
-    font-size: 14px;
-}
-
-.main-grid {
-    display: grid;
-    grid-template-columns: 1.2fr .8fr;
-    gap: 25px;
-    align-items: start;
-}
-
-.card {
-    background: white;
-    padding: 28px;
-    border-radius: 17px;
-    box-shadow: 0 7px 28px rgba(0,0,0,.05);
-}
-
-.card h3 {
-    color: var(--green);
-    margin-bottom: 23px;
-    font-size: 19px;
-}
-
-label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-input {
-    width: 100%;
-    padding: 15px;
-    border: 1px solid #dce3de;
-    border-radius: 9px;
-    font-size: 17px;
-    margin-bottom: 20px;
-    outline: none;
-}
-
-input:focus {
-    border-color: var(--green-light);
-}
-
-.rate-box {
-    background: #eff5f0;
-    padding: 16px;
-    border-radius: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 22px;
-}
-
-.rate-box span {
-    font-size: 13px;
-}
-
-.rate-box strong {
-    color: var(--green);
-    font-size: 15px;
-}
-
-.result-box {
-    background: var(--green);
-    padding: 25px;
-    border-radius: 13px;
-    color: white;
-    text-align: center;
-}
-
-.result-box p {
-    color: #d5e6dc;
-    font-size: 13px;
-    margin-bottom: 12px;
-}
-
-.result-box h2 {
-    color: var(--gold);
-    font-size: clamp(26px, 5vw, 35px);
-    overflow-wrap: anywhere;
-}
-
-.result-box small {
-    display: block;
-    margin-top: 12px;
-    color: #d5e6dc;
-}
-
-.details {
-    margin-top: 20px;
-}
-
-.detail-line {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid #edf0ed;
-    font-size: 13px;
-}
-
-.detail-line strong {
-    text-align: right;
-}
-
-.whatsapp-btn {
-    display: block;
-    width: 100%;
-    margin-top: 22px;
-    padding: 15px;
-    border-radius: 9px;
-    background: #198c55;
-    color: white;
-    text-decoration: none;
-    text-align: center;
-    font-weight: bold;
-    font-size: 14px;
-}
-
-.reset-btn {
-    border: 1px solid #dce3de;
-    background: white;
-    padding: 12px;
-    width: 100%;
-    margin-top: 10px;
-    border-radius: 9px;
-    cursor: pointer;
-}
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 35px;
-}
-
-.feature {
-    background: white;
-    padding: 23px 15px;
-    border-radius: 13px;
-    text-align: center;
-}
-
-.feature .emoji {
-    font-size: 27px;
-    margin-bottom: 12px;
-}
-
-.feature h4 {
-    color: var(--green);
-    margin-bottom: 8px;
-}
-
-.feature p {
-    color: #718078;
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-footer {
-    margin-top: 55px;
-    padding: 35px 15px;
-    text-align: center;
-    background: var(--green);
-    color: white;
-}
-
-footer strong {
-    color: var(--gold);
-}
-
-footer p {
-    font-size: 12px;
-    margin-top: 10px;
-    color: #d5e6dc;
-}
-
-@media(max-width: 700px) {
-    .main-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        padding: 55px 18px;
-    }
-
-    header {
-        padding: 18px;
-    }
+.hero h1 {font-size:clamp(30px,5vw,45px);margin-bottom:15px}
+.hero h1 span {color:var(--gold)}
+.hero p {line-height:1.8;max-width:600px;margin:auto}
+.container {max-width:950px;margin:40px auto;padding:0 16px}
+.card {background:white;border-radius:15px;padding:25px;margin-bottom:20px;box-shadow:0 5px 20px #00000009}
+h2,h3 {color:var(--green);margin-bottom:18px}
+h2 {text-align:center}
+label {display:block;font-size:13px;font-weight:bold;margin:15px 0 8px}
+input {width:100%;padding:14px;border:1px solid #dce3de;border-radius:8px;font-size:16px}
+.rate {background:#edf5ef;padding:15px;border-radius:9px;margin:15px 0;color:var(--green);font-weight:bold;text-align:center}
+.result {background:var(--green);color:white;padding:24px;text-align:center;border-radius:12px;margin-top:20px}
+.result p {font-size:13px}
+.result h2 {color:var(--gold);font-size:32px;margin:12px 0}
+.line {display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #eee;font-size:14px}
+.line strong {text-align:right}
+.btn {display:block;width:100%;padding:14px;border:0;border-radius:8px;background:var(--green);color:white;font-weight:bold;cursor:pointer;margin-top:15px;text-decoration:none;text-align:center}
+.whatsapp {background:#168c55}
+.secondary {background:#e9eee9;color:var(--green)}
+.hidden {display:none}
+.note {font-size:12px;color:#718078;line-height:1.6;margin-top:15px}
+footer {background:var(--green);color:white;text-align:center;padding:30px 15px;margin-top:50px}
+footer strong {color:var(--gold)}
+.stats {display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat {background:#edf5ef;padding:17px;border-radius:10px}
+.stat small {color:#68766e}
+.stat strong {display:block;font-size:21px;color:var(--green);margin-top:8px;overflow-wrap:anywhere}
+@media(max-width:600px) {
+ header {padding:18px}
+ .hero {padding:45px 15px}
+ .stats {grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -325,248 +67,220 @@ footer p {
 <body>
 
 <header>
-    <div>
-        <div class="logo">GLOBAL <span>TRANSFER</span></div>
-        <div class="tagline">VOTRE ARGENT, NOTRE PRIORITÉ</div>
-    </div>
-
-    <a href="#simulateur" class="header-contact">
-        Simuler un transfert
-    </a>
+ <div>
+  <div class="logo">GLOBAL <span>TRANSFER</span></div>
+  <small>VOTRE ARGENT, NOTRE PRIORITÉ</small>
+ </div>
+ <nav>
+  <button onclick="showClient()">Accueil</button>
+  <button onclick="showLogin()">Administration</button>
+ </nav>
 </header>
 
 <section class="hero">
-    <div class="hero-label">AFRIQUE • MAROC</div>
-
-    <h1>Transférez votre argent<br>
-    en toute <span>simplicité.</span></h1>
-
-    <p>
-        Découvrez notre service de simulation de transfert
-        et estimez le montant que votre bénéficiaire
-        recevra au Maroc.
-    </p>
+ <h1>Transférez en toute <span>simplicité.</span></h1>
+ <p>Votre partenaire pour les transferts d'argent entre l'Afrique et le Maroc.</p>
 </section>
 
 <main class="container">
 
-    <div class="section-title" id="simulateur">
-        <h2>Simulateur de transfert</h2>
-        <p>Calculez votre transfert en quelques secondes.</p>
-    </div>
+<section id="client">
+ <h2>Simulateur de transfert</h2>
 
-    <div class="main-grid">
+ <div class="card">
+  <h3>Calculez votre transfert</h3>
 
-        <section class="card">
-            <h3>Votre simulation</h3>
+  <label for="amount">Montant à envoyer (FCFA)</label>
+  <input id="amount" type="number" min="1" placeholder="Exemple : 100000">
 
-            <label for="amount">
-                Montant à envoyer (FCFA)
-            </label>
+  <div class="rate">1 FCFA = 0,015 MAD</div>
 
-            <input
-                id="amount"
-                type="number"
-                min="0"
-                placeholder="Exemple : 100000"
-            >
+  <label for="fees">Frais de transfert (FCFA)</label>
+  <input id="fees" type="number" min="0" value="0">
 
-            <div class="rate-box">
-                <span>Taux de conversion</span>
-                <strong>1 FCFA = 0,0015 MAD</strong>
-            </div>
+  <div class="result">
+   <p>Montant estimé à recevoir</p>
+   <h2 id="received">0,00 MAD</h2>
+   <p>En dirhams marocains</p>
+  </div>
 
-            <label for="fees">
-                Frais de transfert (FCFA)
-            </label>
+  <div class="line"><span>Montant envoyé</span><strong id="sent">0 FCFA</strong></div>
+  <div class="line"><span>Frais de transfert</span><strong id="feeDisplay">0 FCFA</strong></div>
+  <div class="line"><span>Total à payer</span><strong id="total">0 FCFA</strong></div>
 
-            <input
-                id="fees"
-                type="number"
-                min="0"
-                value="0"
-            >
+  <a id="wa" class="btn whatsapp" href="https://wa.me/212679092491" target="_blank">
+   Contacter Global Transfer sur WhatsApp
+  </a>
 
-            <div class="result-box">
-                <p>Montant estimé à recevoir</p>
-                <h2 id="result">0,00 MAD</h2>
-                <small>En dirhams marocains</small>
-            </div>
+  <p class="note">Simulation indicative. Le transfert est soumis à confirmation de l'agence, aux frais annoncés et aux conditions applicables.</p>
+ </div>
 
-            <div class="details">
-                <div class="detail-line">
-                    <span>Montant envoyé</span>
-                    <strong id="sent">0 FCFA</strong>
-                </div>
+ <div class="card">
+  <h3>Pourquoi Global Transfer ?</h3>
+  <p>Une expérience simple et un accompagnement pour vos projets de transfert entre l'Afrique et le Maroc.</p>
+  <div class="line"><span>🌍 Destination</span><strong>Maroc</strong></div>
+  <div class="line"><span>💱 Devise de départ</span><strong>FCFA (XOF)</strong></div>
+  <div class="line"><span>🇲🇦 Devise d'arrivée</span><strong>MAD</strong></div>
+ </div>
+</section>
 
-                <div class="detail-line">
-                    <span>Frais de transfert</span>
-                    <strong id="feeDisplay">0 FCFA</strong>
-                </div>
+<section id="login" class="hidden">
+ <div class="card">
+  <h2>Administration</h2>
+  <p class="note">Accès de démonstration uniquement. Cette protection n'est pas une authentification sécurisée.</p>
+  <label for="password">Mot de passe de démonstration</label>
+  <input id="password" type="password" placeholder="Mot de passe">
+  <button class="btn" onclick="login()">Se connecter</button>
+  <p id="loginError" class="note"></p>
+ </div>
+</section>
 
-                <div class="detail-line">
-                    <span>Total à payer</span>
-                    <strong id="total">0 FCFA</strong>
-                </div>
-            </div>
+<section id="admin" class="hidden">
+ <h2>Tableau de bord interne</h2>
 
-            <a href="#" id="whatsapp" class="whatsapp-btn">
-                Contacter notre agence
-            </a>
+ <div class="card">
+  <h3>Paramètres commerciaux</h3>
 
-            <button class="reset-btn" onclick="resetCalculator()">
-                Réinitialiser
-            </button>
-        </section>
+  <label for="adminRate">Taux de vente (MAD pour 1 FCFA)</label>
+  <input id="adminRate" type="number" step="0.0001" value="0.015">
 
-        <section class="card">
-            <h3>Pourquoi Global Transfer ?</h3>
+  <label for="purchaseCost">Coût d'achat de 1 MAD (FCFA)</label>
+  <input id="purchaseCost" type="number" step="0.01" value="65">
 
-            <p style="line-height:1.8;color:#718078;font-size:14px;">
-                Notre objectif est de faciliter les transferts
-                entre l'Afrique et le Maroc grâce à une expérience
-                simple et transparente.
-            </p>
+  <p class="note">Ces paramètres sont utilisés pour la simulation de marge. Ils ne sont pas enregistrés sur un serveur.</p>
+ </div>
 
-            <div style="margin-top:25px;">
-                <div class="detail-line">
-                    <span>🌍 Destination</span>
-                    <strong>Maroc</strong>
-                </div>
+ <div class="card">
+  <h3>Simuler la rentabilité d'un transfert</h3>
 
-                <div class="detail-line">
-                    <span>💱 Devise de départ</span>
-                    <strong>FCFA (XOF)</strong>
-                </div>
+  <label for="adminAmount">Montant envoyé (FCFA)</label>
+  <input id="adminAmount" type="number" min="1" placeholder="Exemple : 100000">
 
-                <div class="detail-line">
-                    <span>🇲🇦 Devise d'arrivée</span>
-                    <strong>MAD</strong>
-                </div>
+  <label for="adminFees">Frais facturés (FCFA)</label>
+  <input id="adminFees" type="number" min="0" value="0">
 
-                <div class="detail-line">
-                    <span>⚡ Simulation</span>
-                    <strong>Instantanée</strong>
-                </div>
-            </div>
-        </section>
+  <div class="stats">
+   <div class="stat"><small>Dirhams à remettre</small><strong id="adminMad">0 MAD</strong></div>
+   <div class="stat"><small>Coût d'achat</small><strong id="adminCost">0 FCFA</strong></div>
+   <div class="stat"><small>Recette totale</small><strong id="adminRevenue">0 FCFA</strong></div>
+   <div class="stat"><small>Marge brute estimée</small><strong id="adminProfit">0 FCFA</strong></div>
+  </div>
 
-    </div>
+  <p class="note">Marge brute = montant envoyé + frais − coût d'achat des dirhams. Les autres charges ne sont pas déduites.</p>
+  <button class="btn" onclick="calculateAdmin()">Calculer ma marge</button>
+ </div>
 
-    <div class="features">
-
-        <div class="feature">
-            <div class="emoji">🌍</div>
-            <h4>Afrique – Maroc</h4>
-            <p>Une solution pensée pour faciliter les échanges.</p>
-        </div>
-
-        <div class="feature">
-            <div class="emoji">💱</div>
-            <h4>Transparence</h4>
-            <p>Visualisez votre estimation avant de contacter l'agence.</p>
-        </div>
-
-        <div class="feature">
-            <div class="emoji">🤝</div>
-            <h4>Accompagnement</h4>
-            <p>Notre équipe vous accompagne dans votre démarche.</p>
-        </div>
-
-    </div>
+ <button class="btn secondary" onclick="logout()">Fermer l'administration</button>
+</section>
 
 </main>
 
 <footer>
-    <strong>GLOBAL TRANSFER</strong>
-    <p>Votre argent, notre priorité.</p>
-    <p>© 2026 Global Transfer. Tous droits réservés.</p>
-    <p>Simulation indicative, sous réserve de confirmation par l'agence.</p>
+ <strong>GLOBAL TRANSFER</strong>
+ <p style="margin-top:10px">Votre argent, notre priorité.</p>
+ <p style="font-size:12px;margin-top:10px">© 2026 Global Transfer</p>
 </footer>
 
 <script>
+const RATE = 0.015;
+const COST = 65;
+const WA = "212679092491";
 
-const RATE = 0.0015;
+// Mot de passe de démonstration uniquement.
+// Ne pas utiliser pour protéger de vraies données.
+const DEMO_PASSWORD = "GT2026";
 
-// Remplacer par le numéro WhatsApp officiel de l'agence.
-// Format international sans + ni espaces.
-const WHATSAPP_NUMBER = "";
+const fmt = (n) => n.toLocaleString("fr-FR", {
+ minimumFractionDigits:2,
+ maximumFractionDigits:2
+});
 
-const amountInput = document.getElementById("amount");
-const feesInput = document.getElementById("fees");
-
-function formatNumber(value) {
-    return value.toLocaleString("fr-FR", {
-        maximumFractionDigits: 2
-    });
+function showClient() {
+ hideAll();
+ document.getElementById("client").classList.remove("hidden");
 }
 
-function calculate() {
-
-    const amount = Number(amountInput.value);
-    const fees = Number(feesInput.value);
-
-    const valid =
-        amountInput.value !== "" &&
-        feesInput.value !== "" &&
-        Number.isFinite(amount) &&
-        Number.isFinite(fees) &&
-        amount > 0 &&
-        fees >= 0 &&
-        fees <= amount;
-
-    if (!valid) {
-        document.getElementById("result").textContent = "0,00 MAD";
-        document.getElementById("sent").textContent = "0 FCFA";
-        document.getElementById("feeDisplay").textContent = "0 FCFA";
-        document.getElementById("total").textContent = "0 FCFA";
-        document.getElementById("whatsapp").href = "#simulateur";
-        return;
-    }
-
-    const received = (amount - fees) * RATE;
-    const total = amount;
-
-    document.getElementById("result").textContent =
-        formatNumber(received) + " MAD";
-
-    document.getElementById("sent").textContent =
-        formatNumber(amount) + " FCFA";
-
-    document.getElementById("feeDisplay").textContent =
-        formatNumber(fees) + " FCFA";
-
-    document.getElementById("total").textContent =
-        formatNumber(total) + " FCFA";
-
-    const message =
-        "Bonjour Global Transfer ! " +
-        "Je souhaite effectuer un transfert. " +
-        "Montant : " + formatNumber(amount) + " FCFA. " +
-        "Frais : " + formatNumber(fees) + " FCFA. " +
-        "Montant estimé à recevoir : " +
-        formatNumber(received) + " MAD.";
-
-    if (WHATSAPP_NUMBER) {
-        document.getElementById("whatsapp").href =
-            "https://wa.me/" + WHATSAPP_NUMBER +
-            "?text=" + encodeURIComponent(message);
-    } else {
-        document.getElementById("whatsapp").href = "#simulateur";
-    }
+function showLogin() {
+ hideAll();
+ document.getElementById("login").classList.remove("hidden");
 }
 
-function resetCalculator() {
-    amountInput.value = "";
-    feesInput.value = "0";
-    calculate();
+function hideAll() {
+ ["client","login","admin"].forEach(id =>
+  document.getElementById(id).classList.add("hidden")
+ );
 }
 
-amountInput.addEventListener("input", calculate);
-feesInput.addEventListener("input", calculate);
+function login() {
+ if(document.getElementById("password").value === DEMO_PASSWORD) {
+  hideAll();
+  document.getElementById("admin").classList.remove("hidden");
+  document.getElementById("loginError").textContent = "";
+ } else {
+  document.getElementById("loginError").textContent = "Mot de passe incorrect.";
+ }
+}
 
-calculate();
+function logout() {
+ document.getElementById("password").value = "";
+ showClient();
+}
 
+function calculateClient() {
+ const amount = Number(document.getElementById("amount").value);
+ const fees = Number(document.getElementById("fees").value);
+
+ if(!Number.isFinite(amount) || !Number.isFinite(fees) ||
+ amount <= 0 || fees < 0) {
+  document.getElementById("received").textContent = "0,00 MAD";
+  document.getElementById("sent").textContent = "0 FCFA";
+  document.getElementById("feeDisplay").textContent = "0 FCFA";
+  document.getElementById("total").textContent = "0 FCFA";
+  return;
+ }
+
+ const mad = amount * RATE;
+
+ document.getElementById("received").textContent = fmt(mad) + " MAD";
+ document.getElementById("sent").textContent = fmt(amount) + " FCFA";
+ document.getElementById("feeDisplay").textContent = fmt(fees) + " FCFA";
+ document.getElementById("total").textContent = fmt(amount + fees) + " FCFA";
+
+ const message = "Bonjour Global Transfer. Je souhaite envoyer " +
+ fmt(amount) + " FCFA. Frais : " + fmt(fees) +
+ " FCFA. Total à payer : " + fmt(amount + fees) +
+ " FCFA. Montant estimé à recevoir : " + fmt(mad) + " MAD.";
+
+ document.getElementById("wa").href =
+ "https://wa.me/" + WA + "?text=" + encodeURIComponent(message);
+}
+
+function calculateAdmin() {
+ const amount = Number(document.getElementById("adminAmount").value);
+ const fees = Number(document.getElementById("adminFees").value);
+ const rate = Number(document.getElementById("adminRate").value);
+ const cost = Number(document.getElementById("purchaseCost").value);
+
+ if(!Number.isFinite(amount) || !Number.isFinite(fees) ||
+ !Number.isFinite(rate) || !Number.isFinite(cost) ||
+ amount <= 0 || fees < 0 || rate <= 0 || cost < 0) {
+  alert("Vérifiez les montants et les taux saisis.");
+  return;
+ }
+
+ const mad = amount * rate;
+ const purchase = mad * cost;
+ const revenue = amount + fees;
+ const profit = revenue - purchase;
+
+ document.getElementById("adminMad").textContent = fmt(mad) + " MAD";
+ document.getElementById("adminCost").textContent = fmt(purchase) + " FCFA";
+ document.getElementById("adminRevenue").textContent = fmt(revenue) + " FCFA";
+ document.getElementById("adminProfit").textContent = fmt(profit) + " FCFA";
+}
+
+document.getElementById("amount").addEventListener("input",calculateClient);
+document.getElementById("fees").addEventListener("input",calculateClient);
 </script>
 
 </body>
