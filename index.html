@@ -189,7 +189,7 @@ header{padding:17px}.hero{min-height:330px}
    </div>
   </div>
 
-  <a id="whatsapp" class="btn whatsapp" href="https://wa.me/212679092491" target="_blank">
+  <a id="whatsapp" class="btn whatsapp" href="https://wa.me/212679092491" target="_blank" onclick="sendRequest(event)">
    🟢 Contacter Global Transfer sur WhatsApp
   </a>
   <button class="btn secondary" onclick="printReceipt()">Télécharger le reçu de simulation (PDF)</button>
@@ -360,6 +360,47 @@ function calculate(){
 
  $("whatsapp").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
 }
+async function sendRequest(event){
+ event.preventDefault();
+ const amount=Number($("amount").value);
+ if(!Number.isFinite(amount)||amount<=0){
+  alert("Veuillez saisir un montant valide avant d'envoyer votre demande.");
+  return;
+ }
+ const from=reverse?"MAD":"XAF";
+ const to=reverse?"XAF":"MAD";
+ const factor=reverse?1/RATE:RATE;
+ const sent=mode==="send"?amount:amount/factor;
+ const received=mode==="send"?amount*factor:amount;
+ const payload={
+  direction:reverse?"Maroc vers Gabon":"Gabon vers Maroc",
+  amount_sent:Number(sent.toFixed(2)),
+  amount_received:Number(received.toFixed(2)),
+  exchange_rate:reverse?Number((1/RATE).toFixed(4)):RATE,
+  fees:0,
+  currency_sent:from,
+  currency_received:to,
+  message:"Demande envoyée depuis le simulateur GLOBAL TRANSFER. En attente de confirmation par l'agence."
+ };
+ const waUrl="https://wa.me/"+WA+"?text="+encodeURIComponent(
+  "Bonjour Global Transfer. Je souhaite faire une demande de transfert "+payload.direction+
+  ". Montant envoyé : "+fmt(sent)+" "+from+
+  ". Frais estimés : 0 "+from+
+  ". Montant estimé à recevoir : "+fmt(received)+" "+to+
+  ". Merci de me confirmer les modalités."
+ );
+ const waWindow=window.open("about:blank","_blank");
+ try{
+  const {data,error}=await supabaseClient.rpc("submit_transfer_request",{p_request:payload});
+  if(error) throw error;
+  if(waWindow){waWindow.location.href=waUrl;}else{window.location.href=waUrl;}
+ }catch(error){
+  if(waWindow) waWindow.close();
+  console.error("Erreur enregistrement demande :",error);
+  alert("Votre demande n'a pas pu être enregistrée. Veuillez réessayer ou contacter l'agence directement.");
+ }
+}
+
 function printReceipt(){
  const amount=Number($("amount").value);
  if(!Number.isFinite(amount)||amount<=0){
