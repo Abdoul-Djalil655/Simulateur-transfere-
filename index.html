@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulateur de transfert vers le Maroc</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6f8;
+    color: #222;
+    min-height: 100vh;
+}
+
+header {
+    background: #087443;
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 14px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+.simulator {
+    background: white;
+    padding: 28px 22px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.simulator h2 {
+    text-align: center;
+    color: #087443;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-size: 17px;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+input:focus {
+    border-color: #087443;
+}
+
+.currency {
+    background: #f1f7f3;
+    padding: 15px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.result {
+    background: #087443;
+    color: white;
+    padding: 25px 15px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.result p {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.result h2 {
+    color: white;
+    font-size: 32px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+button {
+    width: 100%;
+    border: none;
+    background: #c51f32;
+    color: white;
+    padding: 15px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #a81728;
+}
+
+.rate-note {
+    font-size: 12px;
+    color: #777;
+    text-align: center;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #777;
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 21px;
+    }
+
+    .container {
+        margin-top: 20px;
+    }
+
+    .simulator {
+        padding: 23px 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🇲🇦 Transfert vers le Maroc</h1>
+    <p>Simulez votre transfert en quelques secondes</p>
+</header>
+
+<div class="container">
+
+    <div class="simulator">
+
+        <h2>Calculateur de transfert</h2>
+
+        <label for="amount">Montant à envoyer (FCFA)</label>
+        <input
+            type="number"
+            id="amount"
+            placeholder="Exemple : 100000"
+            min="0"
+            step="any"
+        >
+
+        <div class="currency">
+            FCFA (XOF) → MAD (Dirham marocain)
+        </div>
+
+        <label for="rate">Taux de change (1 FCFA = MAD)</label>
+        <input
+            type="number"
+            id="rate"
+            value="0.0165"
+            min="0"
+            step="any"
+        >
+
+        <div class="result">
+            <p>Montant estimé à recevoir</p>
+            <h2 id="result">0,00 MAD</h2>
+        </div>
+
+        <button onclick="resetCalculator()">
+            Réinitialiser
+        </button>
+
+        <p class="rate-note">
+            Simulation indicative. Le taux de change est modifiable.
+            Le montant affiché ne comprend pas d'éventuels frais de transfert.
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Simulateur de transfert vers le Maroc.
+    Tous droits réservés.
+</footer>
+
+<script>
+
+const amountInput = document.getElementById("amount");
+const rateInput = document.getElementById("rate");
+const resultDisplay = document.getElementById("result");
+
+function calculateTransfer() {
+
+    const amount = parseFloat(amountInput.value);
+    const rate = parseFloat(rateInput.value);
+
+    if (
+        amountInput.value === "" ||
+        rateInput.value === "" ||
+        !Number.isFinite(amount) ||
+        !Number.isFinite(rate) ||
+        amount < 0 ||
+        rate <= 0
+    ) {
+        resultDisplay.textContent = "0,00 MAD";
+        return;
+    }
+
+    const result = amount * rate;
+
+    resultDisplay.textContent =
+        result.toLocaleString("fr-FR", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }) + " MAD";
+}
+
+function resetCalculator() {
+    amountInput.value = "";
+    rateInput.value = "0.0165";
+    resultDisplay.textContent = "0,00 MAD";
+}
+
+amountInput.addEventListener("input", calculateTransfer);
+rateInput.addEventListener("input", calculateTransfer);
+
+</script>
+
+</body>
+</html>
