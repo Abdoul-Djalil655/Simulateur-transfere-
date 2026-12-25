@@ -189,6 +189,11 @@ header{padding:17px}.hero{min-height:330px}
    </div>
   </div>
 
+  <label for="customerName">Nom du client (facultatif)</label>
+  <input id="customerName" type="text" maxlength="120" placeholder="Votre nom">
+  <label for="customerPhone">Téléphone du client (facultatif)</label>
+  <input id="customerPhone" type="tel" maxlength="40" placeholder="Votre numéro WhatsApp">
+
   <a id="whatsapp" class="btn whatsapp" href="https://wa.me/212679092491" target="_blank" onclick="sendRequest(event)">
    🟢 Contacter Global Transfer sur WhatsApp
   </a>
@@ -241,6 +246,25 @@ header{padding:17px}.hero{min-height:330px}
   </div>
   <button class="btn secondary" onclick="calculateAdmin()">Calculer</button>
   <p class="note">Estimation indicative, avant autres charges. Les paramètres commerciaux restent fixes dans cette version.</p>
+  <div class="operation" style="margin-top:28px">
+   <h3>Historique des demandes clients</h3>
+   <p class="note">Demandes envoyées depuis le simulateur. Une demande ne signifie pas qu'un transfert a été effectué.</p>
+   <button class="btn secondary" type="button" onclick="loadRequests()">Actualiser l'historique</button>
+   <p id="requestsMessage" class="note">Chargement des demandes…</p>
+   <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:12px">
+     <thead><tr>
+      <th style="text-align:left;padding:10px;border-bottom:1px solid #dce1dc">Date</th>
+      <th style="text-align:left;padding:10px;border-bottom:1px solid #dce1dc">Client</th>
+      <th style="text-align:left;padding:10px;border-bottom:1px solid #dce1dc">Direction</th>
+      <th style="text-align:left;padding:10px;border-bottom:1px solid #dce1dc">Envoyé</th>
+      <th style="text-align:left;padding:10px;border-bottom:1px solid #dce1dc">À recevoir</th>
+      <th style="text-align:left;padding:10px;border-bottom:1px solid #dce1dc">Statut</th>
+     </tr></thead>
+     <tbody id="requestsTableBody"></tbody>
+    </table>
+   </div>
+  </div>
   <button class="btn secondary" onclick="logout()">Fermer l'administration</button>
  </div>
 </section>
@@ -380,6 +404,8 @@ async function sendRequest(event){
   fees:0,
   currency_sent:from,
   currency_received:to,
+  customer_name:$("customerName").value.trim(),
+  customer_phone:$("customerPhone").value.trim(),
   message:"Demande envoyée depuis le simulateur GLOBAL TRANSFER. En attente de confirmation par l'agence."
  };
  const waUrl="https://wa.me/"+WA+"?text="+encodeURIComponent(
@@ -479,7 +505,46 @@ async function login(){
  }
  $("error").textContent="";
  hideAll();$("admin").classList.remove("hidden");
+ await loadRequests();
 }
+async function loadRequests(){
+ const message=$("requestsMessage");
+ const tbody=$("requestsTableBody");
+ message.textContent="Chargement des demandes…";
+ tbody.replaceChildren();
+ const {data,error}=await supabaseClient
+  .from("customer_requests")
+  .select("id, request_data, status, created_at")
+  .order("created_at",{ascending:false})
+  .limit(100);
+ if(error){
+  console.error("Erreur chargement demandes :",error);
+  message.textContent="Impossible de charger l'historique. Vérifiez la connexion administrateur et les droits d'accès.";
+  return;
+ }
+ if(!data||data.length===0){
+  message.textContent="Aucune demande enregistrée pour le moment.";
+  return;
+ }
+ message.textContent=data.length+" demande(s) affichée(s), au maximum 100.";
+ const cell=(value)=>{
+  const td=document.createElement("td");
+  td.style.cssText="padding:10px;border-bottom:1px solid #edf0ed;vertical-align:top";
+  td.textContent=value===null||value===undefined||value===""?"—":String(value);
+  return td;
+ };
+ data.forEach(item=>{
+  const p=item.request_data||{};
+  const tr=document.createElement("tr");
+  const date=new Date(item.created_at).toLocaleString("fr-FR");
+  const client=[p.customer_name,p.customer_phone].filter(Boolean).join(" · ")||"Non renseigné";
+  const sent=(p.amount_sent??"—")+" "+(p.currency_sent||"");
+  const received=(p.amount_received??"—")+" "+(p.currency_received||"");
+  [date,client,p.direction||"—",sent,received,item.status||"en_attente"].forEach(v=>tr.appendChild(cell(v)));
+  tbody.appendChild(tr);
+ });
+}
+
 async function logout(){
  await supabaseClient.auth.signOut();
  $("password").value="";
