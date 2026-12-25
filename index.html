@@ -126,8 +126,11 @@ header{padding:17px}.hero{min-height:330px}
   <div class="tagline">VOTRE ARGENT, NOTRE PRIORITÉ</div>
  </div>
  <nav>
-  <a href="#simulateur">Simulateur</a>
-  <button onclick="showLogin()">Administration</button>
+  <select id="languagePicker" aria-label="Choisir la langue" onchange="changeLanguage(this.value)" style="padding:10px 12px;border-radius:22px;border:1px solid #ffffff55;background:#173b30;color:white;font-weight:700">
+   <option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option><option value="ar">🇸🇦 العربية</option><option value="es">🇪🇸 Español</option><option value="pt">🇵🇹 Português</option>
+  </select>
+  <a href="#simulateur" id="navSimulator">Simulateur</a>
+  <button onclick="showLogin()" id="navAdmin">Administration</button>
  </nav>
 </header>
 
@@ -254,6 +257,39 @@ header{padding:17px}.hero{min-height:330px}
 const SUPABASE_URL="https://amglujjjtwjhkgzyjrar.supabase.co";
 const SUPABASE_KEY="sb_publishable_iP6Al8EjX2yFRtwTFK1wvA_FP_dbiFR";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const translations={
+fr:{navSimulator:"Simulateur",navAdmin:"Administration",tagline:"VOTRE ARGENT, NOTRE PRIORITÉ",heroTag:"GABON • MAROC • TRANSFERTS",heroTitle:"Vos transferts,<br><span>en toute confiance.</span>",heroText:"Une expérience simple et transparente pour vos transferts d'argent entre le Gabon et le Maroc.",simTitle:"Simulateur de transfert",simSub:"Choisissez votre destination et obtenez votre estimation immédiatement.",direction:"DIRECTION DU TRANSFERT",send:"J'envoie",receive:"Je veux recevoir",sentLabel:"Montant envoyé",rate:"1 FCFA = 0,015 MAD",feeNote:"Frais de transfert : 0 % pour tous les montants.",operation:"📋 Détail de l'opération",sent:"💵 Montant envoyé",fee:"Frais de transfert",net:"💵 Montant net converti",beneficiary:"Le bénéficiaire recevra au Maroc",whatsapp:"🟢 Contacter Global Transfer sur WhatsApp",receipt:"Télécharger le reçu de simulation (PDF)",reset:"Réinitialiser",disclaimer:"Simulation indicative sans frais de transfert. Le montant définitif est confirmé par l'agence avant toute opération.",features:["Transferts internationaux","Une solution pensée pour les échanges entre le Gabon et le Maroc.","Conversion transparente","Visualisez votre montant avant de contacter notre agence.","Accompagnement","Une équipe disponible pour répondre à vos demandes."],aboutTitle:"Votre partenaire de transfert",aboutText:"GLOBAL TRANSFER ambitionne de faciliter les échanges entre le Gabon et le Maroc grâce à un service accessible, transparent et professionnel. Notre priorité est de vous accompagner à chaque étape de votre demande.",loginTitle:"Administration",loginNote:"Connexion administrateur via Supabase. Accès réservé aux comptes autorisés.",email:"Adresse e-mail administrateur",password:"Mot de passe",connect:"Se connecter"},
+en:{navSimulator:"Transfer calculator",navAdmin:"Administration",tagline:"YOUR MONEY, OUR PRIORITY",heroTag:"GABON • MOROCCO • TRANSFERS",heroTitle:"Your transfers,<br><span>with confidence.</span>",heroText:"A simple and transparent experience for money transfers between Gabon and Morocco.",simTitle:"Transfer calculator",simSub:"Choose your destination and get an estimate instantly.",direction:"TRANSFER DIRECTION",send:"I want to send",receive:"I want to receive",sentLabel:"Amount sent",rate:"1 XAF = 0.015 MAD",feeNote:"Transfer fees: 0% on all amounts.",operation:"📋 Transaction details",sent:"💵 Amount sent",fee:"Transfer fee",net:"💵 Net amount converted",beneficiary:"The recipient will receive in Morocco",whatsapp:"🟢 Contact Global Transfer on WhatsApp",receipt:"Download simulation receipt (PDF)",reset:"Reset",disclaimer:"Indicative simulation with no transfer fee. The final amount is confirmed by the agency before any transaction.",features:["International transfers","A solution designed for transfers between Gabon and Morocco.","Transparent conversion","See your amount before contacting our agency.","Support","Our team is available to assist you."],aboutTitle:"Your transfer partner",aboutText:"GLOBAL TRANSFER aims to make transfers between Gabon and Morocco easier through an accessible, transparent and professional service.",loginTitle:"Administration",loginNote:"Administrator sign-in through Supabase. Authorized accounts only.",email:"Administrator email",password:"Password",connect:"Sign in"},
+ar:{navSimulator:"حاسبة التحويل",navAdmin:"الإدارة",tagline:"أموالك، أولويتنا",heroTag:"الغابون • المغرب • التحويلات",heroTitle:"حوالاتك،<br><span>بكل ثقة.</span>",heroText:"خدمة بسيطة وشفافة لتحويل الأموال بين الغابون والمغرب.",simTitle:"حاسبة التحويل",simSub:"اختر وجهتك واحصل على تقدير فوري.",direction:"اتجاه التحويل",send:"أريد الإرسال",receive:"أريد الاستلام",sentLabel:"المبلغ المرسل",rate:"1 XAF = 0.015 MAD",feeNote:"رسوم التحويل: 0٪ لجميع المبالغ.",operation:"📋 تفاصيل العملية",sent:"💵 المبلغ المرسل",fee:"رسوم التحويل",net:"💵 صافي المبلغ المحوّل",beneficiary:"سيستلم المستفيد في المغرب",whatsapp:"🟢 تواصل مع Global Transfer عبر واتساب",receipt:"تحميل إيصال المحاكاة PDF",reset:"إعادة ضبط",disclaimer:"هذا تقدير فقط. تؤكد الوكالة المبلغ النهائي قبل أي عملية.",features:["التحويلات الدولية","حل للتحويلات بين الغابون والمغرب.","تحويل واضح","اطلع على المبلغ قبل التواصل مع وكالتنا.","المساعدة","فريقنا متاح لمساعدتك."],aboutTitle:"شريكك في التحويل",aboutText:"تهدف GLOBAL TRANSFER إلى تسهيل التحويلات بين الغابون والمغرب بخدمة سهلة وشفافة واحترافية.",loginTitle:"الإدارة",loginNote:"تسجيل دخول المسؤول عبر Supabase. للحسابات المصرح بها فقط.",email:"البريد الإلكتروني للمسؤول",password:"كلمة المرور",connect:"تسجيل الدخول"},
+es:{navSimulator:"Simulador",navAdmin:"Administración",tagline:"TU DINERO, NUESTRA PRIORIDAD",heroTag:"GABÓN • MARRUECOS • TRANSFERENCIAS",heroTitle:"Tus transferencias,<br><span>con confianza.</span>",heroText:"Una experiencia sencilla y transparente para enviar dinero entre Gabón y Marruecos.",simTitle:"Simulador de transferencias",simSub:"Elige tu destino y obtén una estimación al instante.",direction:"DIRECCIÓN DE LA TRANSFERENCIA",send:"Quiero enviar",receive:"Quiero recibir",sentLabel:"Importe enviado",rate:"1 XAF = 0,015 MAD",feeNote:"Comisión de transferencia: 0 %.",operation:"📋 Detalles de la operación",sent:"💵 Importe enviado",fee:"Comisión",net:"💵 Importe neto convertido",beneficiary:"El beneficiario recibirá en Marruecos",whatsapp:"🟢 Contactar con Global Transfer por WhatsApp",receipt:"Descargar recibo de simulación (PDF)",reset:"Restablecer",disclaimer:"Simulación orientativa. La agencia confirma el importe definitivo antes de cualquier operación.",features:["Transferencias internacionales","Una solución para transferencias entre Gabón y Marruecos.","Conversión transparente","Consulta el importe antes de contactar con nuestra agencia.","Asistencia","Nuestro equipo está disponible para ayudarte."],aboutTitle:"Tu socio para transferencias",aboutText:"GLOBAL TRANSFER quiere facilitar los intercambios entre Gabón y Marruecos con un servicio accesible, transparente y profesional.",loginTitle:"Administración",loginNote:"Acceso de administrador mediante Supabase. Solo cuentas autorizadas.",email:"Correo del administrador",password:"Contraseña",connect:"Iniciar sesión"},
+pt:{navSimulator:"Simulador",navAdmin:"Administração",tagline:"O SEU DINHEIRO, A NOSSA PRIORIDADE",heroTag:"GABÃO • MARROCOS • TRANSFERÊNCIAS",heroTitle:"As suas transferências,<br><span>com confiança.</span>",heroText:"Uma experiência simples e transparente para transferências entre o Gabão e Marrocos.",simTitle:"Simulador de transferências",simSub:"Escolha o destino e obtenha uma estimativa imediata.",direction:"DIREÇÃO DA TRANSFERÊNCIA",send:"Quero enviar",receive:"Quero receber",sentLabel:"Valor enviado",rate:"1 XAF = 0,015 MAD",feeNote:"Taxa de transferência: 0 %.",operation:"📋 Detalhes da operação",sent:"💵 Valor enviado",fee:"Taxa de transferência",net:"💵 Valor líquido convertido",beneficiary:"O beneficiário receberá em Marrocos",whatsapp:"🟢 Contactar a Global Transfer no WhatsApp",receipt:"Descarregar recibo de simulação (PDF)",reset:"Repor",disclaimer:"Simulação indicativa. O valor final será confirmado pela agência antes de qualquer operação.",features:["Transferências internacionais","Uma solução para transferências entre o Gabão e Marrocos.","Conversão transparente","Veja o valor antes de contactar a nossa agência.","Acompanhamento","A nossa equipa está disponível para ajudar."],aboutTitle:"O seu parceiro de transferências",aboutText:"A GLOBAL TRANSFER pretende facilitar as transferências entre o Gabão e Marrocos com um serviço acessível, transparente e profissional.",loginTitle:"Administração",loginNote:"Acesso de administrador através do Supabase. Apenas contas autorizadas.",email:"E-mail do administrador",password:"Palavra-passe",connect:"Entrar"}
+};
+function changeLanguage(lang){
+ const t=translations[lang]||translations.fr;
+ const set=(selector,value)=>{const el=document.querySelector(selector);if(el)el.innerHTML=value;};
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ set("#navSimulator",t.navSimulator);set("#navAdmin",t.navAdmin);
+ set(".tagline",t.tagline);set(".hero-tag",t.heroTag);set(".hero h1",t.heroTitle);set(".hero-content>p",t.heroText);
+ set(".heading h2",t.simTitle);set(".heading p",t.simSub);
+ set(".direction-label",t.direction);set("#sendMode",t.send);set("#receiveMode",t.receive);
+ set(".fee-note",t.feeNote);set(".operation h3",t.operation);
+ const lines=document.querySelectorAll(".operation .line span");
+ if(lines.length>=3){lines[0].textContent=t.sent;lines[1].textContent=t.fee;lines[2].textContent=t.net;}
+ set("#beneficiary",t.beneficiary);set("#whatsapp",t.whatsapp);
+ const buttons=document.querySelectorAll("#client .calculator>button.secondary");
+ if(buttons.length>=2){buttons[0].textContent=t.receipt;buttons[1].textContent=t.reset;}
+ const notes=document.querySelectorAll("#client .calculator>.note");if(notes[0])notes[0].textContent=t.disclaimer;
+ const features=document.querySelectorAll(".feature");
+ features.forEach((f,i)=>{f.querySelector("h3").textContent=t.features[i*2];f.querySelector("p").textContent=t.features[i*2+1];});
+ set(".about h2",t.aboutTitle);set(".about p",t.aboutText);
+ set("#login h2",t.loginTitle);set("#login .note",t.loginNote);
+ const labels=document.querySelectorAll("#login label");if(labels[0])labels[0].textContent=t.email;if(labels[1])labels[1].textContent=t.password;
+ const loginButton=document.querySelector("#login button");if(loginButton)loginButton.textContent=t.connect;
+ if(lang==="ar"){document.body.style.textAlign="right";}else{document.body.style.textAlign="";}
+ try{localStorage.setItem("gt_language",lang);}catch(e){}
+}
+try{const saved=localStorage.getItem("gt_language");if(saved&&document.getElementById("languagePicker"))document.getElementById("languagePicker").value=saved;}catch(e){}
 const RATE=0.015;
 const COST=65;
 const WA="212679092491";
@@ -272,6 +308,7 @@ function setMode(m){
   : "Montant souhaité à recevoir ("+(reverse?"FCFA":"MAD")+")";
  $("amount").placeholder=m==="send"?"Exemple : 100000":"Exemple : 1500";
  calculate();
+if(document.getElementById("languagePicker")) changeLanguage(document.getElementById("languagePicker").value);
 }
 
 function swapDirection(){
