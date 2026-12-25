@@ -362,17 +362,57 @@ function calculate(){
 }
 function printReceipt(){
  const amount=Number($("amount").value);
- if(!Number.isFinite(amount)||amount<=0){alert("Saisissez d’abord un montant valide.");return;}
+ if(!Number.isFinite(amount)||amount<=0){
+  alert("Saisissez d’abord un montant valide.");
+  return;
+ }
  const win=window.open("","_blank","width=800,height=900");
- if(!win){alert("Autorisez les fenêtres contextuelles pour imprimer le reçu.");return;}
+ if(!win){
+  alert("Autorisez les fenêtres contextuelles pour imprimer le reçu.");
+  return;
+ }
  const direction=reverse?"Maroc vers Gabon":"Gabon vers Maroc";
- win.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Reçu de simulation - GLOBAL TRANSFER</title>
- <style>body{font-family:Arial,sans-serif;padding:40px;color:#1d3028}h1{color:#10372b}.tag{color:#9a7735;font-weight:bold;letter-spacing:2px}.box{border:1px solid #ddd;border-radius:12px;padding:24px;margin-top:24px}.big{font-size:30px;font-weight:bold;color:#10372b}small{color:#666}@media print{button{display:none}}</style></head><body>
- <div class="tag">GLOBAL TRANSFER</div><h1>Reçu de simulation</h1><small>Document indicatif — ne constitue pas une preuve de transfert effectué.</small>
- <div class="box"><p><b>Direction :</b> ${direction}</p><p><b>Montant envoyé :</b> ${$("sent").textContent}</p><p><b>Frais estimés :</b> 0 (0 %)</p><p><b>Taux indicatif :</b> ${$("appliedRate").textContent}</p><hr><p>Montant estimé à recevoir</p><div class="big">${$("result").textContent}</div></div>
- <p style="margin-top:30px">Le montant définitif doit être confirmé par GLOBAL TRANSFER avant toute opération.</p><small>Généré le ${new Date().toLocaleString("fr-FR")}</small><p><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></p></body></html>`);
- win.document.close();win.focus();
+ const ref="SIM-"+Date.now().toString().slice(-10);
+ const date=new Date().toLocaleString("fr-FR");
+ const safe=(value)=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ win.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Simulation ${ref} - GLOBAL TRANSFER</title>
+ <style>
+ *{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;padding:36px;background:#f5f7f5;color:#20352d}
+ .receipt{max-width:680px;margin:auto;background:#fff;border:1px solid #e2e8e3;border-radius:18px;padding:34px}
+ .brand{font-size:13px;letter-spacing:3px;font-weight:800;color:#9a7735}
+ h1{margin:12px 0 4px;color:#10372b;font-size:28px}.subtitle{color:#66756d;font-size:14px}
+ .warning{margin:22px 0;padding:13px 15px;border-left:4px solid #bd8c31;background:#fff8e9;color:#674d1c;font-size:13px;line-height:1.5}
+ .meta{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:20px 0;color:#65736c;font-size:12px}
+ .details{border:1px solid #e3e9e4;border-radius:12px;padding:20px}
+ .line{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid #edf0ed;font-size:14px}
+ .line:last-child{border:0}.line strong{text-align:right}
+ .total{margin-top:18px;padding:20px;border-radius:12px;background:#edf4ef}
+ .total span{font-size:13px;color:#52665a}.big{font-size:30px;font-weight:800;color:#10372b;margin-top:8px}
+ .foot{font-size:12px;line-height:1.6;color:#66756d;margin-top:22px}
+ button{margin-top:22px;border:0;border-radius:8px;background:#10372b;color:#fff;padding:13px 20px;font-weight:bold;cursor:pointer}
+ @media print{body{padding:0;background:#fff}.receipt{border:0;border-radius:0;max-width:none}button{display:none}}
+ </style></head><body><main class="receipt">
+ <div class="brand">GLOBAL TRANSFER</div><h1>Reçu de simulation</h1>
+ <div class="subtitle">Estimation indicative de transfert — Gabon / Maroc</div>
+ <div class="warning"><strong>Important :</strong> ce document confirme uniquement une simulation. Il ne constitue ni une preuve de paiement ni une preuve de transfert effectué.</div>
+ <div class="meta"><span>Référence : <strong>${safe(ref)}</strong></span><span>Date : ${safe(date)}</span></div>
+ <section class="details">
+  <div class="line"><span>Direction</span><strong>${safe(direction)}</strong></div>
+  <div class="line"><span>Montant envoyé</span><strong>${safe($("sent").textContent)}</strong></div>
+  <div class="line"><span>Frais estimés</span><strong>${safe($("fee").textContent)}</strong></div>
+  <div class="line"><span>Montant net converti</span><strong>${safe($("net").textContent)}</strong></div>
+  <div class="line"><span>Taux indicatif</span><strong>${safe($("appliedRate").textContent)}</strong></div>
+ </section>
+ <section class="total"><span>Montant estimé à recevoir</span><div class="big">${safe($("result").textContent)}</div></section>
+ <p class="foot">Le montant définitif, les frais éventuels et les conditions de l'opération doivent être confirmés par GLOBAL TRANSFER avant toute transaction. Conservez ce document comme estimation uniquement.</p>
+ <button onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+ </main></body></html>`);
+ win.document.close();
+ win.focus();
 }
+
 function resetCalc(){
  $("amount").value="";
  calculate();
