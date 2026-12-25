@@ -152,7 +152,7 @@ header{padding:17px}.hero{min-height:330px}
    <div class="country">
     <div class="flag" id="flagFrom">🇬🇦</div>
     <strong id="fromName">Gabon</strong>
-    <small id="fromCurrency">FCFA (XOF)</small>
+    <small id="fromCurrency">FCFA (XAF)</small>
    </div>
    <button class="swap" onclick="swapDirection()" aria-label="Inverser les pays">⇄</button>
    <div class="country">
@@ -189,6 +189,7 @@ header{padding:17px}.hero{min-height:330px}
   <a id="whatsapp" class="btn whatsapp" href="https://wa.me/212679092491" target="_blank">
    🟢 Contacter Global Transfer sur WhatsApp
   </a>
+  <button class="btn secondary" onclick="printReceipt()">Télécharger le reçu de simulation (PDF)</button>
   <button class="btn secondary" onclick="resetCalc()">Réinitialiser</button>
   <p class="note">Simulation indicative sans frais de transfert. Le montant définitif est confirmé par l'agence avant toute opération.</p>
  </div>
@@ -211,9 +212,11 @@ header{padding:17px}.hero{min-height:330px}
 <section id="login" class="hidden admin">
  <div class="card">
   <h2>Administration</h2>
-  <p class="note">Démonstration uniquement : cet accès n'est pas sécurisé pour de vraies données.</p>
-  <label for="password">Mot de passe provisoire</label>
-  <input id="password" type="password">
+  <p class="note">Connexion administrateur via Supabase. Accès réservé aux comptes autorisés.</p>
+  <label for="adminEmail">Adresse e-mail administrateur</label>
+  <input id="adminEmail" type="email" autocomplete="username" placeholder="Votre adresse e-mail">
+  <label for="password">Mot de passe</label>
+  <input id="password" type="password" autocomplete="current-password">
   <button class="btn secondary" onclick="login()">Se connecter</button>
   <p id="error" class="note"></p>
  </div>
@@ -222,6 +225,7 @@ header{padding:17px}.hero{min-height:330px}
 <section id="admin" class="hidden admin">
  <div class="card">
   <h2>Gestion commerciale</h2>
+  <p class="note">Espace administrateur connecté. Les opérations réelles ne sont pas encore activées.</p>
   <label for="adminAmount">Montant en FCFA</label>
   <input id="adminAmount" type="number" placeholder="100000">
   <label for="adminFees">Frais supplémentaires en FCFA</label>
@@ -245,11 +249,14 @@ header{padding:17px}.hero{min-height:330px}
  <p>© 2026 GLOBAL TRANSFER — Tous droits réservés.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL="https://amglujjjtwjhkgzyjrar.supabase.co";
+const SUPABASE_KEY="sb_publishable_iP6Al8EjX2yFRtwTFK1wvA_FP_dbiFR";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const RATE=0.015;
 const COST=65;
 const WA="212679092491";
-const PASSWORD="GT2026";
 let reverse=false;
 let mode="send";
 
@@ -273,8 +280,8 @@ function swapDirection(){
  $("flagTo").textContent=reverse?"🇬🇦":"🇲🇦";
  $("fromName").textContent=reverse?"Maroc":"Gabon";
  $("toName").textContent=reverse?"Gabon":"Maroc";
- $("fromCurrency").textContent=reverse?"Dirham (MAD)":"FCFA (XOF)";
- $("toCurrency").textContent=reverse?"FCFA (XOF)":"Dirham (MAD)";
+ $("fromCurrency").textContent=reverse?"Dirham (MAD)":"FCFA (XAF)";
+ $("toCurrency").textContent=reverse?"FCFA (XAF)":"Dirham (MAD)";
  $("rateDisplay").textContent=reverse?"1 MAD = 66,6667 FCFA":"1 FCFA = 0,015 MAD";
  $("amount").value="";
  setMode(mode);
@@ -316,6 +323,19 @@ function calculate(){
 
  $("whatsapp").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
 }
+function printReceipt(){
+ const amount=Number($("amount").value);
+ if(!Number.isFinite(amount)||amount<=0){alert("Saisissez d’abord un montant valide.");return;}
+ const win=window.open("","_blank","width=800,height=900");
+ if(!win){alert("Autorisez les fenêtres contextuelles pour imprimer le reçu.");return;}
+ const direction=reverse?"Maroc vers Gabon":"Gabon vers Maroc";
+ win.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Reçu de simulation - GLOBAL TRANSFER</title>
+ <style>body{font-family:Arial,sans-serif;padding:40px;color:#1d3028}h1{color:#10372b}.tag{color:#9a7735;font-weight:bold;letter-spacing:2px}.box{border:1px solid #ddd;border-radius:12px;padding:24px;margin-top:24px}.big{font-size:30px;font-weight:bold;color:#10372b}small{color:#666}@media print{button{display:none}}</style></head><body>
+ <div class="tag">GLOBAL TRANSFER</div><h1>Reçu de simulation</h1><small>Document indicatif — ne constitue pas une preuve de transfert effectué.</small>
+ <div class="box"><p><b>Direction :</b> ${direction}</p><p><b>Montant envoyé :</b> ${$("sent").textContent}</p><p><b>Frais estimés :</b> 0 (0 %)</p><p><b>Taux indicatif :</b> ${$("appliedRate").textContent}</p><hr><p>Montant estimé à recevoir</p><div class="big">${$("result").textContent}</div></div>
+ <p style="margin-top:30px">Le montant définitif doit être confirmé par GLOBAL TRANSFER avant toute opération.</p><small>Généré le ${new Date().toLocaleString("fr-FR")}</small><p><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></p></body></html>`);
+ win.document.close();win.focus();
+}
 function resetCalc(){
  $("amount").value="";
  calculate();
@@ -327,12 +347,23 @@ function showLogin(){
  hideAll();
  $("login").classList.remove("hidden");
 }
-function login(){
- if($("password").value===PASSWORD){
-  hideAll();$("admin").classList.remove("hidden");$("error").textContent="";
- }else{$("error").textContent="Mot de passe incorrect.";}
+async function login(){
+ const email=$("adminEmail").value.trim();
+ const password=$("password").value;
+ if(!email||!password){$("error").textContent="Saisissez votre adresse e-mail et votre mot de passe.";return;}
+ $("error").textContent="Connexion en cours…";
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+ if(error){$("error").textContent="Connexion impossible : "+error.message;return;}
+ if(data.user?.app_metadata?.role!=="admin"){
+  await supabaseClient.auth.signOut();
+  $("error").textContent="Ce compte ne possède pas les droits administrateur.";
+  return;
+ }
+ $("error").textContent="";
+ hideAll();$("admin").classList.remove("hidden");
 }
-function logout(){
+async function logout(){
+ await supabaseClient.auth.signOut();
  $("password").value="";
  hideAll();$("client").classList.remove("hidden");
 }
