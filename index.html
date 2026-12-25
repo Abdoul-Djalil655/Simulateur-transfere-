@@ -3,9 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur de transfert vers le Maroc</title>
+<meta name="theme-color" content="#103d30">
+
+<title>Global Transfer | Transfert d'argent</title>
+
+<meta name="description" content="Global Transfer : simulez votre transfert d'argent vers le Maroc depuis le FCFA.">
 
 <style>
+:root {
+    --green: #103d30;
+    --green-light: #176448;
+    --gold: #d8b66a;
+    --cream: #f7f8f5;
+    --dark: #18251f;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -14,140 +26,297 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f3f6f8;
-    color: #222;
-    min-height: 100vh;
+    background: var(--cream);
+    color: var(--dark);
 }
 
 header {
-    background: #087443;
+    background: var(--green);
     color: white;
-    padding: 25px 15px;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.tagline {
+    font-size: 11px;
+    color: #d8e4dc;
+    margin-top: 5px;
+    letter-spacing: 2px;
+}
+
+.header-contact {
+    color: white;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    padding: 11px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+.hero {
+    background:
+    linear-gradient(90deg, rgba(9,43,32,.96), rgba(9,43,32,.72)),
+    url("https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1600");
+    background-size: cover;
+    background-position: center;
+    padding: 75px 20px;
+    color: white;
     text-align: center;
 }
 
-header h1 {
-    font-size: 25px;
-    margin-bottom: 10px;
+.hero h1 {
+    font-size: clamp(30px, 5vw, 47px);
+    margin-bottom: 18px;
 }
 
-header p {
-    font-size: 14px;
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    max-width: 620px;
+    margin: auto;
+    line-height: 1.8;
+    color: #e4eee8;
+}
+
+.hero-label {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 20px;
 }
 
 .container {
-    max-width: 500px;
-    margin: 35px auto;
-    padding: 15px;
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 0 18px;
 }
 
-.simulator {
-    background: white;
-    padding: 28px 22px;
-    border-radius: 16px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
-}
-
-.simulator h2 {
+.section-title {
     text-align: center;
-    color: #087443;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
+}
+
+.section-title h2 {
+    color: var(--green);
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #718078;
+    font-size: 14px;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 17px;
+    box-shadow: 0 7px 28px rgba(0,0,0,.05);
+}
+
+.card h3 {
+    color: var(--green);
+    margin-bottom: 23px;
+    font-size: 19px;
 }
 
 label {
     display: block;
+    font-size: 13px;
     font-weight: bold;
-    margin-bottom: 9px;
-    font-size: 14px;
+    margin-bottom: 10px;
 }
 
 input {
     width: 100%;
     padding: 15px;
-    border: 1px solid #ddd;
+    border: 1px solid #dce3de;
     border-radius: 9px;
     font-size: 17px;
-    outline: none;
     margin-bottom: 20px;
+    outline: none;
 }
 
 input:focus {
-    border-color: #087443;
+    border-color: var(--green-light);
 }
 
-.currency {
-    background: #f1f7f3;
-    padding: 15px;
-    border-radius: 9px;
-    margin-bottom: 20px;
-    text-align: center;
-    font-weight: bold;
+.rate-box {
+    background: #eff5f0;
+    padding: 16px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
 }
 
-.result {
-    background: #087443;
-    color: white;
-    padding: 25px 15px;
-    border-radius: 12px;
-    text-align: center;
-    margin-top: 10px;
+.rate-box span {
+    font-size: 13px;
 }
 
-.result p {
+.rate-box strong {
+    color: var(--green);
     font-size: 15px;
+}
+
+.result-box {
+    background: var(--green);
+    padding: 25px;
+    border-radius: 13px;
+    color: white;
+    text-align: center;
+}
+
+.result-box p {
+    color: #d5e6dc;
+    font-size: 13px;
     margin-bottom: 12px;
 }
 
-.result h2 {
-    color: white;
-    font-size: 32px;
-    margin: 0;
+.result-box h2 {
+    color: var(--gold);
+    font-size: clamp(26px, 5vw, 35px);
     overflow-wrap: anywhere;
 }
 
-button {
-    width: 100%;
-    border: none;
-    background: #c51f32;
-    color: white;
-    padding: 15px;
-    border-radius: 9px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
+.result-box small {
+    display: block;
+    margin-top: 12px;
+    color: #d5e6dc;
+}
+
+.details {
     margin-top: 20px;
 }
 
-button:hover {
-    background: #a81728;
+.detail-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf0ed;
+    font-size: 13px;
 }
 
-.rate-note {
-    font-size: 12px;
-    color: #777;
+.detail-line strong {
+    text-align: right;
+}
+
+.whatsapp-btn {
+    display: block;
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 9px;
+    background: #198c55;
+    color: white;
+    text-decoration: none;
     text-align: center;
-    margin-top: 15px;
-    line-height: 1.5;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.reset-btn {
+    border: 1px solid #dce3de;
+    background: white;
+    padding: 12px;
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.feature {
+    background: white;
+    padding: 23px 15px;
+    border-radius: 13px;
+    text-align: center;
+}
+
+.feature .emoji {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.feature h4 {
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+.feature p {
+    color: #718078;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
 footer {
+    margin-top: 55px;
+    padding: 35px 15px;
     text-align: center;
-    padding: 20px;
-    font-size: 12px;
-    color: #777;
+    background: var(--green);
+    color: white;
 }
 
-@media (max-width: 480px) {
-    header h1 {
-        font-size: 21px;
+footer strong {
+    color: var(--gold);
+}
+
+footer p {
+    font-size: 12px;
+    margin-top: 10px;
+    color: #d5e6dc;
+}
+
+@media(max-width: 700px) {
+    .main-grid {
+        grid-template-columns: 1fr;
     }
 
-    .container {
-        margin-top: 20px;
+    .features {
+        grid-template-columns: 1fr;
     }
 
-    .simulator {
-        padding: 23px 17px;
+    .hero {
+        padding: 55px 18px;
+    }
+
+    header {
+        padding: 18px;
     }
 }
 </style>
@@ -156,101 +325,247 @@ footer {
 <body>
 
 <header>
-    <h1>🇲🇦 Transfert vers le Maroc</h1>
-    <p>Simulez votre transfert en quelques secondes</p>
+    <div>
+        <div class="logo">GLOBAL <span>TRANSFER</span></div>
+        <div class="tagline">VOTRE ARGENT, NOTRE PRIORITÉ</div>
+    </div>
+
+    <a href="#simulateur" class="header-contact">
+        Simuler un transfert
+    </a>
 </header>
 
-<div class="container">
+<section class="hero">
+    <div class="hero-label">AFRIQUE • MAROC</div>
 
-    <div class="simulator">
+    <h1>Transférez votre argent<br>
+    en toute <span>simplicité.</span></h1>
 
-        <h2>Calculateur de transfert</h2>
+    <p>
+        Découvrez notre service de simulation de transfert
+        et estimez le montant que votre bénéficiaire
+        recevra au Maroc.
+    </p>
+</section>
 
-        <label for="amount">Montant à envoyer (FCFA)</label>
-        <input
-            type="number"
-            id="amount"
-            placeholder="Exemple : 100000"
-            min="0"
-            step="any"
-        >
+<main class="container">
 
-        <div class="currency">
-            FCFA (XOF) → MAD (Dirham marocain)
-        </div>
+    <div class="section-title" id="simulateur">
+        <h2>Simulateur de transfert</h2>
+        <p>Calculez votre transfert en quelques secondes.</p>
+    </div>
 
-        <label for="rate">Taux de change (1 FCFA = MAD)</label>
-        <input
-            type="number"
-            id="rate"
-            value="0.0165"
-            min="0"
-            step="any"
-        >
+    <div class="main-grid">
 
-        <div class="result">
-            <p>Montant estimé à recevoir</p>
-            <h2 id="result">0,00 MAD</h2>
-        </div>
+        <section class="card">
+            <h3>Votre simulation</h3>
 
-        <button onclick="resetCalculator()">
-            Réinitialiser
-        </button>
+            <label for="amount">
+                Montant à envoyer (FCFA)
+            </label>
 
-        <p class="rate-note">
-            Simulation indicative. Le taux de change est modifiable.
-            Le montant affiché ne comprend pas d'éventuels frais de transfert.
-        </p>
+            <input
+                id="amount"
+                type="number"
+                min="0"
+                placeholder="Exemple : 100000"
+            >
+
+            <div class="rate-box">
+                <span>Taux de conversion</span>
+                <strong>1 FCFA = 0,0015 MAD</strong>
+            </div>
+
+            <label for="fees">
+                Frais de transfert (FCFA)
+            </label>
+
+            <input
+                id="fees"
+                type="number"
+                min="0"
+                value="0"
+            >
+
+            <div class="result-box">
+                <p>Montant estimé à recevoir</p>
+                <h2 id="result">0,00 MAD</h2>
+                <small>En dirhams marocains</small>
+            </div>
+
+            <div class="details">
+                <div class="detail-line">
+                    <span>Montant envoyé</span>
+                    <strong id="sent">0 FCFA</strong>
+                </div>
+
+                <div class="detail-line">
+                    <span>Frais de transfert</span>
+                    <strong id="feeDisplay">0 FCFA</strong>
+                </div>
+
+                <div class="detail-line">
+                    <span>Total à payer</span>
+                    <strong id="total">0 FCFA</strong>
+                </div>
+            </div>
+
+            <a href="#" id="whatsapp" class="whatsapp-btn">
+                Contacter notre agence
+            </a>
+
+            <button class="reset-btn" onclick="resetCalculator()">
+                Réinitialiser
+            </button>
+        </section>
+
+        <section class="card">
+            <h3>Pourquoi Global Transfer ?</h3>
+
+            <p style="line-height:1.8;color:#718078;font-size:14px;">
+                Notre objectif est de faciliter les transferts
+                entre l'Afrique et le Maroc grâce à une expérience
+                simple et transparente.
+            </p>
+
+            <div style="margin-top:25px;">
+                <div class="detail-line">
+                    <span>🌍 Destination</span>
+                    <strong>Maroc</strong>
+                </div>
+
+                <div class="detail-line">
+                    <span>💱 Devise de départ</span>
+                    <strong>FCFA (XOF)</strong>
+                </div>
+
+                <div class="detail-line">
+                    <span>🇲🇦 Devise d'arrivée</span>
+                    <strong>MAD</strong>
+                </div>
+
+                <div class="detail-line">
+                    <span>⚡ Simulation</span>
+                    <strong>Instantanée</strong>
+                </div>
+            </div>
+        </section>
 
     </div>
 
-</div>
+    <div class="features">
+
+        <div class="feature">
+            <div class="emoji">🌍</div>
+            <h4>Afrique – Maroc</h4>
+            <p>Une solution pensée pour faciliter les échanges.</p>
+        </div>
+
+        <div class="feature">
+            <div class="emoji">💱</div>
+            <h4>Transparence</h4>
+            <p>Visualisez votre estimation avant de contacter l'agence.</p>
+        </div>
+
+        <div class="feature">
+            <div class="emoji">🤝</div>
+            <h4>Accompagnement</h4>
+            <p>Notre équipe vous accompagne dans votre démarche.</p>
+        </div>
+
+    </div>
+
+</main>
 
 <footer>
-    © 2026 Simulateur de transfert vers le Maroc.
-    Tous droits réservés.
+    <strong>GLOBAL TRANSFER</strong>
+    <p>Votre argent, notre priorité.</p>
+    <p>© 2026 Global Transfer. Tous droits réservés.</p>
+    <p>Simulation indicative, sous réserve de confirmation par l'agence.</p>
 </footer>
 
 <script>
 
+const RATE = 0.0015;
+
+// Remplacer par le numéro WhatsApp officiel de l'agence.
+// Format international sans + ni espaces.
+const WHATSAPP_NUMBER = "";
+
 const amountInput = document.getElementById("amount");
-const rateInput = document.getElementById("rate");
-const resultDisplay = document.getElementById("result");
+const feesInput = document.getElementById("fees");
 
-function calculateTransfer() {
+function formatNumber(value) {
+    return value.toLocaleString("fr-FR", {
+        maximumFractionDigits: 2
+    });
+}
 
-    const amount = parseFloat(amountInput.value);
-    const rate = parseFloat(rateInput.value);
+function calculate() {
 
-    if (
-        amountInput.value === "" ||
-        rateInput.value === "" ||
-        !Number.isFinite(amount) ||
-        !Number.isFinite(rate) ||
-        amount < 0 ||
-        rate <= 0
-    ) {
-        resultDisplay.textContent = "0,00 MAD";
+    const amount = Number(amountInput.value);
+    const fees = Number(feesInput.value);
+
+    const valid =
+        amountInput.value !== "" &&
+        feesInput.value !== "" &&
+        Number.isFinite(amount) &&
+        Number.isFinite(fees) &&
+        amount > 0 &&
+        fees >= 0 &&
+        fees <= amount;
+
+    if (!valid) {
+        document.getElementById("result").textContent = "0,00 MAD";
+        document.getElementById("sent").textContent = "0 FCFA";
+        document.getElementById("feeDisplay").textContent = "0 FCFA";
+        document.getElementById("total").textContent = "0 FCFA";
+        document.getElementById("whatsapp").href = "#simulateur";
         return;
     }
 
-    const result = amount * rate;
+    const received = (amount - fees) * RATE;
+    const total = amount;
 
-    resultDisplay.textContent =
-        result.toLocaleString("fr-FR", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        }) + " MAD";
+    document.getElementById("result").textContent =
+        formatNumber(received) + " MAD";
+
+    document.getElementById("sent").textContent =
+        formatNumber(amount) + " FCFA";
+
+    document.getElementById("feeDisplay").textContent =
+        formatNumber(fees) + " FCFA";
+
+    document.getElementById("total").textContent =
+        formatNumber(total) + " FCFA";
+
+    const message =
+        "Bonjour Global Transfer ! " +
+        "Je souhaite effectuer un transfert. " +
+        "Montant : " + formatNumber(amount) + " FCFA. " +
+        "Frais : " + formatNumber(fees) + " FCFA. " +
+        "Montant estimé à recevoir : " +
+        formatNumber(received) + " MAD.";
+
+    if (WHATSAPP_NUMBER) {
+        document.getElementById("whatsapp").href =
+            "https://wa.me/" + WHATSAPP_NUMBER +
+            "?text=" + encodeURIComponent(message);
+    } else {
+        document.getElementById("whatsapp").href = "#simulateur";
+    }
 }
 
 function resetCalculator() {
     amountInput.value = "";
-    rateInput.value = "0.0165";
-    resultDisplay.textContent = "0,00 MAD";
+    feesInput.value = "0";
+    calculate();
 }
 
-amountInput.addEventListener("input", calculateTransfer);
-rateInput.addEventListener("input", calculateTransfer);
+amountInput.addEventListener("input", calculate);
+feesInput.addEventListener("input", calculate);
+
+calculate();
 
 </script>
 
